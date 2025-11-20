@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+model Organization {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  address      String?
+  subscriptionPlan String @default("basic")
+  status       String     @default("active")
+  createdAt    DateTime   @default(now())
+
+  users        User[]
+  books        Book[]
+  members      Member[]
+  borrowRecords BorrowRecord[]
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  name           String
+  email          String   @unique
+  password       String
+  role           Role     @default(STAFF)
+  organizationId Int
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+}
+
+model Member {
+  id             Int      @id @default(autoincrement())
+  name           String
+  email          String   // unique per org enforced in app logic
+  membershipDate DateTime @default(now())
+  organizationId Int
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  borrowRecords BorrowRecord[]
+}
+
+model Book {
+  id             Int      @id @default(autoincrement())
+  title          String
+  author         String
+  category       String
+  isAvailable    Boolean  @default(true)
+  organizationId Int
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  borrowRecords BorrowRecord[]
+}
+
+model BorrowRecord {
+  id             Int      @id @default(autoincrement())
+  bookId         Int
+  memberId       Int
+  borrowDate     DateTime @default(now())
+  returnDate     DateTime?
+  organizationId Int
+
+  book   Book   @relation(fields: [bookId], references: [id])
+  member Member @relation(fields: [memberId], references: [id])
+  organization Organization @relation(fields: [organizationId], references: [id])
+}

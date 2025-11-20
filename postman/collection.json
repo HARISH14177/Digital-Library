@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "Digital Library SaaS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "dlsaas-collection-uuid"
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:5000/api/auth/register", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Harish\",\n    \"email\": \"harish@example.com\",\n    \"password\": \"Harish\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:5000/api/auth/login", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"harish@example.com\",\n    \"password\": \"Harish\"\n}"
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/users", "host": ["localhost"], "port": "5000", "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "Get One User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/users/1", "host": ["localhost"], "port": "5000", "path": ["api", "users", "1"] }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "http://localhost:5000/api/users/1", "host": ["localhost"], "port": "5000", "path": ["api", "users", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Harish Updated\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/users/1", "host": ["localhost"], "port": "5000", "path": ["api", "users", "1"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "http://localhost:5000/api/books", "host": ["localhost"], "port": "5000", "path": ["api", "books"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"AI & ML Basics\",\n  \"author\": \"Harish\",\n  \"category\": \"Technology\",\n  \"quantity\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:5000/api/books", "host": ["localhost"], "port": "5000", "path": ["api", "books"] }
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "http://localhost:5000/api/books/1", "host": ["localhost"], "port": "5000", "path": ["api", "books", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"AI & ML Advanced\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Book",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/books/1", "host": ["localhost"], "port": "5000", "path": ["api", "books", "1"] }
+          }
+        }
+      ]
+    },
+    {
+  "name": "Members",
+  "item": [
+    {
+      "name": "Create Member",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/members",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "members"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"9876543210\"\n}"
+        }
+      }
+    },
+
+    {
+      "name": "Get All Members",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/members",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "members"]
+        }
+      }
+    },
+
+    {
+      "name": "Get One Member",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/members/1",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "members", "1"]
+        }
+      }
+    },
+
+    {
+      "name": "Update Member",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/members/1",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "members", "1"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Updated\"\n}"
+        }
+      }
+    },
+
+    {
+      "name": "Delete Member",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/members/1",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "members", "1"]
+        }
+      }
+    }
+  ]
+},
+    {
+      "name": "Borrow",
+      "item": [
+        {
+          "name": "Borrow a Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "http://localhost:5000/api/borrow", "host": ["localhost"], "port": "5000", "path": ["api", "borrow"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"bookId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Return a Book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "http://localhost:5000/api/borrow/1/return", "host": ["localhost"], "port": "5000", "path": ["api", "borrow", "1", "return"] },
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/dashboard/summary", "host": ["localhost"], "port": "5000", "path": ["api", "dashboard", "summary"] }
+          }
+        },
+        {
+          "name": "Top Borrowed Books",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/dashboard/top-books", "host": ["localhost"], "port": "5000", "path": ["api", "dashboard", "top-books"] }
+          }
+        },
+        {
+          "name": "Active Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "http://localhost:5000/api/dashboard/active-users", "host": ["localhost"], "port": "5000", "path": ["api", "dashboard", "active-users"] }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
